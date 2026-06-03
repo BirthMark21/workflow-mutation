@@ -1,0 +1,32 @@
+# Per-tool integration capability registry — ChipChip-anchored (SDD Section 40).
+tools:
+  - name: QuickBooks Online
+    capabilities: [read_invoices, create_invoice, list_customers, batch_payment]
+    auth: oauth2
+  - name: Telegram Bot
+    capabilities: [send_message, send_document, receive_webhook]
+    auth: bot_token
+  - name: Gmail
+    capabilities: [read, send, watch, label]
+    auth: oauth2
+  - name: Google Sheets
+    capabilities: [read, batch_update, formula_eval]
+    auth: oauth2
+  - name: Google Docs
+    capabilities: [read, batch_update]
+    auth: oauth2
+  - name: Slack
+    capabilities: [post_message, upload_file, listen_events]
+    auth: bot_token
+  - name: Google Calendar
+    capabilities: [list_events, create_event, reminders]
+    auth: oauth2
+  - name: ChipChip Supply
+    capabilities: [bulk_payment, approval, audit_log]
+    auth: api_key
+  - name: RingCloud
+    capabilities: [log_call, fetch_recording, search]
+    auth: api_key
+  - name: Figma
+    capabilities: [files, comments, projects]
+    auth: oauth2

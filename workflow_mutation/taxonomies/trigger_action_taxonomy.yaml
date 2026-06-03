@@ -1,0 +1,23 @@
+# Actions implying scheduling intent. Used by infer_trigger.
+scheduling_keywords:
+  - daily
+  - weekly
+  - monthly
+  - every monday
+  - every morning
+  - at 9am
+  - eod
+  - start of day
+  - end of month
+
+manual_trigger_keywords:
+  - ad-hoc
+  - on demand
+  - when needed
+  - request-driven
+
+event_trigger_keywords:
+  - on new message
+  - when email arrives
+  - upon webhook
+  - on file upload

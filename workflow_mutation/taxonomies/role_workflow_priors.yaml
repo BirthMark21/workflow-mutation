@@ -1,0 +1,30 @@
+# What each role typically does — used by cross_staff propagate / align mutations.
+finance:
+  common_triggers: [monthly, weekly]
+  common_tools: [QuickBooks Online, Google Sheets, eTax]
+  common_actions: [reconcile, file_tax, payroll, refund]
+
+marketing:
+  common_triggers: [weekly, ad-hoc]
+  common_tools: [Telegram Bot, Slack, Figma]
+  common_actions: [broadcast, schedule_post, run_campaign]
+
+engineering:
+  common_triggers: [ad-hoc, daily]
+  common_tools: [Postman, Docker, IDE]
+  common_actions: [test_endpoint, deploy, code_review]
+
+operations:
+  common_triggers: [daily, weekly]
+  common_tools: [Google Sheets, ChipChip Supply]
+  common_actions: [reorder, track_delivery, monitor_stock]
+
+customer_support:
+  common_triggers: [event-driven]
+  common_tools: [Gmail, Slack, RingCloud]
+  common_actions: [respond, escalate, log_call]
+
+hr:
+  common_triggers: [weekly, monthly]
+  common_tools: [Google Sheets, Calendar]
+  common_actions: [interview_schedule, payroll, kpi_review]

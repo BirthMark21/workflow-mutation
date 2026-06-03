@@ -1,0 +1,73 @@
+# UI sequences that map to API equivalents — ChipChip-anchored (SDD Section 40).
+# Read by swap_ui_to_api transformer.
+quickbooks.intuit.com:
+  endpoint: "POST https://quickbooks.api.intuit.com/v3/company/{id}/invoice"
+  scopes: [invoices, customers, payments]
+  ui_keywords: [invoice, create, save]
+  status: production
+
+api.telegram.org:
+  endpoint: "POST https://api.telegram.org/bot{token}/sendMessage"
+  scopes: [sendMessage, sendDocument]
+  ui_keywords: [compose, send, broadcast]
+  status: production
+
+mail.google.com:
+  endpoint: "POST https://gmail.googleapis.com/gmail/v1/users/me/messages/send"
+  scopes: [send]
+  ui_keywords: [new, compose, send]
+  status: production
+
+sheets.google.com:
+  endpoint: "POST https://sheets.googleapis.com/v4/spreadsheets/{id}/values:batchUpdate"
+  scopes: [read, batch_update]
+  ui_keywords: [update, batch, fill, refresh]
+  status: production
+
+docs.google.com:
+  endpoint: "POST https://docs.googleapis.com/v1/documents/{id}:batchUpdate"
+  scopes: [read, update]
+  ui_keywords: [edit, write]
+  status: production
+
+supply.chipchip.social:
+  endpoint: "POST https://supply.chipchip.social/api/bulk_payment"
+  scopes: [bulk_payment, approval]
+  ui_keywords: [pay, approve, batch]
+  status: production
+
+slack.com:
+  endpoint: "POST https://slack.com/api/chat.postMessage"
+  scopes: [postMessage, files.upload]
+  ui_keywords: [post, send, share]
+  status: production
+
+calendar.google.com:
+  endpoint: "POST https://www.googleapis.com/calendar/v3/calendars/{id}/events"
+  scopes: [events, reminders]
+  ui_keywords: [create event, schedule, invite]
+  status: production
+
+ringcloud.com:
+  endpoint: "GET https://ringcloud.com/api/v2/calls"
+  scopes: [log_call, fetch_recording]
+  ui_keywords: [call log, recording]
+  status: production
+
+api.figma.com:
+  endpoint: "GET https://api.figma.com/v1/files/{file_key}"
+  scopes: [files, comments]
+  ui_keywords: [open file, comment]
+  status: production
+
+api.linkedin.com:
+  endpoint: "POST https://api.linkedin.com/v2/ugcPosts"
+  scopes: [posts, search]
+  ui_keywords: [post, share]
+  status: partial
+
+etax.mor.gov.et:
+  endpoint: null
+  scopes: []
+  ui_keywords: []
+  status: ui_only_no_api

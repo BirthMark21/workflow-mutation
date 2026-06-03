@@ -1,0 +1,46 @@
+# Destructive-action signatures per app family.
+# Mutations consult this to decide which steps need pre-validation guards.
+browser:
+  - delete
+  - remove
+  - drop
+  - submit
+  - post
+  - send
+  - publish
+
+spreadsheet:
+  - delete row
+  - delete column
+  - clear contents
+  - delete sheet
+
+email:
+  - send
+  - delete forever
+  - report spam
+
+chat:
+  - delete message
+  - kick
+  - ban
+  - leave channel
+
+file_explorer:
+  - delete
+  - move to trash
+  - shift+delete
+
+ide:
+  - git push
+  - git reset --hard
+  - rm -rf
+
+shell:
+  - rm
+  - drop table
+  - truncate
+
+calendar:
+  - delete event
+  - cancel meeting

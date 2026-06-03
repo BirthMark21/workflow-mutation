@@ -1,0 +1,36 @@
+# Industry-anchored workflow templates — used by extract_reusable_template restructurer.
+templates:
+  - id: finance/payroll-bulk
+    role: finance
+    signature: ["fetch_employee_list", "compute_pay", "review", "submit_batch_payment", "notify"]
+    avg_runs_per_year: 12
+
+  - id: finance/vat-monthly
+    role: finance
+    signature: ["fetch_transactions", "compute_vat", "fill_form", "submit", "archive"]
+    avg_runs_per_year: 12
+
+  - id: marketing/campaign-broadcast
+    role: marketing
+    signature: ["compose_message", "select_channels", "schedule", "broadcast", "log"]
+    avg_runs_per_year: 36
+
+  - id: ops/inventory-reorder
+    role: operations
+    signature: ["check_stock", "compute_reorder", "approve", "place_order"]
+    avg_runs_per_year: 26
+
+  - id: support/ticket-triage
+    role: customer_support
+    signature: ["read_ticket", "categorize", "assign", "respond"]
+    avg_runs_per_year: 2500
+
+  - id: hr/interview-schedule
+    role: hr
+    signature: ["receive_application", "screen", "schedule", "notify_candidate"]
+    avg_runs_per_year: 50
+
+  - id: eng/api-smoke-test
+    role: engineering
+    signature: ["load_collection", "set_env", "run", "report"]
+    avg_runs_per_year: 100

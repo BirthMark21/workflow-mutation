@@ -1,0 +1,32 @@
+# Sequence shapes that indicate "filling a form".
+# Used by merge_form_fill compressor.
+patterns:
+  - name: invoice_create
+    sequence:
+      - action: type
+        target_kind: input_field
+        min_count: 3
+      - action: click
+        target_kind: button
+        keywords: [save, submit, create]
+
+  - name: contact_form
+    sequence:
+      - action: click
+        target_kind: input_field
+      - action: type
+        target_kind: input_field
+        min_count: 2
+      - action: click
+        target_kind: button
+        keywords: [send, submit]
+
+  - name: settings_update
+    sequence:
+      - action: select
+        target_kind: menu_item
+      - action: type
+        target_kind: input_field
+      - action: click
+        target_kind: button
+        keywords: [save, apply, update]

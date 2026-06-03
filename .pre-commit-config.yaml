@@ -1,0 +1,34 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=512]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.11.2
+    hooks:
+      - id: mypy
+        files: ^workflow_mutation/
+        additional_dependencies:
+          - pydantic>=2.5
+
+  - repo: local
+    hooks:
+      - id: zero-llm-imports
+        name: ABSOLUTE RULE — no LLM imports inside workflow_mutation/
+        entry: bash -c 'if grep -RIn -E "from\s+(openai|anthropic|google\.generativeai|cohere|litellm|langchain|llama_index|transformers)\b" workflow_mutation/ ; then echo "Found LLM import — denied"; exit 1; fi'
+        language: system
+        pass_filenames: false
+        always_run: true

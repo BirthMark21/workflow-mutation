@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "workflow_mutation"
+version = "0.1.0"
+description = "Deterministic Python SDK for converting noisy extracted workflows into automatable specs"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "Misganaw", email = "misganaw@chipchip.social" }]
+keywords = ["workflow", "mutation", "automation", "deterministic"]
+
+dependencies = [
+    "pydantic>=2.5",
+    "pyyaml>=6.0",
+    "structlog>=24.1",
+    "click>=8.1",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+viz = ["graphviz>=0.20"]
+plugins = ["cryptography>=42.0"]
+marketplace = ["opendp>=0.10"]
+dashboard = ["streamlit>=1.35", "pandas>=2.0"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "hypothesis>=6.100",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+]
+
+[project.scripts]
+workflow_mutation = "workflow_mutation.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["workflow_mutation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q --strict-markers --strict-config"
+markers = [
+    "slow: tests that are slow to run",
+    "integration: tests requiring matebackend workflows.db",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["workflow_mutation"]
+omit = ["*/cli.py", "*/__init__.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+fail_under = 85
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RET"]
+ignore = ["E501"]  # line length handled by formatter
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+
+# CI gate: no LLM imports allowed in production code
+# Enforced by .github/workflows/test.yml grep for openai/anthropic/google.generativeai
